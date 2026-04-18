@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Employee Dashboard</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+}
+
+.container{
+width:80%;
+margin:auto;
+margin-top:40px;
+}
+
+h2{
+text-align:center;
+}
+
+button{
+padding:8px 14px;
+margin:5px;
+cursor:pointer;
+}
+
+.addbtn{
+background:green;
+color:white;
+border:none;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+margin-top:20px;
+}
+
+th,td{
+padding:12px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#007bff;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Employee Management System</h2>
+
+<button class="addbtn" onclick="addEmployee()">Add Employee</button>
+
+<table id="empTable">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Department</th>
+<th>Salary</th>
+<th>Email</th>
+<th>Action</th>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+let employees=[];
+
+function addEmployee(){
+
+let id=prompt("Enter Employee ID");
+let name=prompt("Enter Name");
+let dept=prompt("Enter Department");
+let salary=prompt("Enter Salary");
+let email=prompt("Enter Email");
+
+let emp={id,name,dept,salary,email};
+
+employees.push(emp);
+
+displayEmployees();
+
+}
+
+function displayEmployees(){
+
+let table=document.getElementById("empTable");
+
+table.innerHTML=`
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Department</th>
+<th>Salary</th>
+<th>Email</th>
+<th>Action</th>
+</tr>
+`;
+
+employees.forEach((e,index)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${e.id}</td>
+<td>${e.name}</td>
+<td>${e.dept}</td>
+<td>${e.salary}</td>
+<td>${e.email}</td>
+<td>
+<button onclick="deleteEmployee(${index})">Delete</button>
+</td>
+</tr>
+`;
+
+});
+
+}
+
+function deleteEmployee(i){
+
+employees.splice(i,1);
+
+displayEmployees();
+
+}
+
+</script>
+
+</body>
+</html>
